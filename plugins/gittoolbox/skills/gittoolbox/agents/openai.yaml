@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitToolBox"
+  short_description: "查看本地与远程分支、比较提交并安全地切换 Git 工作树"
+  default_prompt: "用 $gittoolbox:gittoolbox 打开当前仓库的分支面板。"

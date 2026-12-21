@@ -1,4 +1,4 @@
 interface:
-  display_name: "GitToolBox"
-  short_description: "查看本地与远程分支、比较未同步提交、定位工作树并安全地切换分支"
-  default_prompt: "用 $gittoolbox 查看当前仓库、工作树和待同步提交，生成可搜索的分支面板。"
+  display_name: "安装 GitToolBox 插件"
+  short_description: "安装并验证 Codex 右侧栏的完整 GitToolBox 插件和本地市场"
+  default_prompt: "用 $gittoolbox 安装完整的 GitToolBox 右侧栏插件，检查是否启用并告诉我从哪里打开。"

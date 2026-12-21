@@ -1,46 +1,73 @@
-# GitToolBox Skill
+# GitToolBox 插件安装 Skill
 
-在 Codex 里查看 Git 分支、比较提交、找出占用分支的工作树。自带可搜索的离线 HTML 面板，无需安装 GitToolBox 插件、Node.js 或第三方 Python 包。
+在 Codex 桌面端的会话右侧使用完整的 **GitToolBox 1.1.0**。安装器会把插件市场和 MCP 服务注册到当前 Codex 用户目录。安装一次，即可在不同的本地 Git 项目中使用。
 
-## 在 Codex 里安装
-
-复制下面一行发给 Codex。
+## 复制给 Codex
 
 ```text
-$skill-installer 请安装 https://github.com/shiyu1991/gittoolbox-skill/tree/main/skills/gittoolbox
+请用 $skill-installer 从 https://github.com/shiyu1991/gittoolbox-skill/tree/main/skills/gittoolbox 安装 GitToolBox 安装技能。安装后请读取该技能的 SKILL.md，按说明运行其中的 scripts/install.mjs --check 和 --install，安装并验证完整的 Codex 右侧栏插件。
 ```
 
-安装完成后，在本地 Git 项目的下一轮对话中输入下面任意一句。如果技能列表尚未刷新，重新打开会话。
+如果已经装好了安装技能，只需再发送一句。
 
 ```text
-$gittoolbox 生成当前仓库的离线分支面板。
-$gittoolbox 我还有哪些提交没有推送？先不要联网。
-$gittoolbox 对比 main 和当前分支，告诉我两边分别多了哪些提交。
-$gittoolbox 哪个工作树占用了这个分支？不要切换。
+$gittoolbox 请安装完整的 GitToolBox 插件，并检查右侧栏入口。
 ```
 
-也可以[下载 ZIP](https://github.com/shiyu1991/gittoolbox-skill/archive/refs/heads/main.zip)，解压后仅将 `skills/gittoolbox` 整个目录复制到 `~/.codex/skills/`。如果设置了 `CODEX_HOME`，则复制到它的 `skills` 子目录。最终应有 `skills/gittoolbox/SKILL.md`，保留同级的 `agents`、`scripts` 和 `assets`。
+**打开插件**　进入 Codex 桌面端的本地 Git 项目会话，点右侧面板的 **＋ → GitToolBox**。也可以在新会话说「打开 GitToolBox」。如果没有看到入口，先新建会话，必要时等正在运行的任务结束后重启 Codex。
 
-![本地示例仓库的分支、提交和工作树](docs/branches.png)
+Skill 文件本身不会自动运行安装脚本。安装完成的标志是 Codex 已启用 `gittoolbox@gittoolbox-local`，并注册了 `gittoolbox` MCP 服务。
 
-## 面板使用
+## 能做什么
 
-- 按 `/` 搜索分支名、提交标题或提交 ID，按 `Esc` 清空。点选分支查看完整引用、上游和检出目录。点击不会切换当前分支。
-- “本地独有”和“上游独有”对比当前 HEAD 与本地上次抓取的上游记录。数值显示为横线时请先检查有无上游。想核对服务器时可以明确请 Codex 查询。
-- 工作区按暂存、未暂存和未跟踪项分别统计。同一文件可能同时有两种修改，未跟踪目录按一项计。另行提示合并冲突和正在进行的 Git 操作。
-- 离线报告是只读快照，保存在本机临时目录。它包含工作树路径、分支和提交信息，请勿直接对外分享。Git 状态变化后重新生成即可。
-- 切换、提交、推送等写操作由用户在对话中明确提出，Codex 按项目规则用本机 Git 执行。独立版不安装 MCP 服务。已经安装原版插件的用户也可请求打开其原生侧栏。
+- 点击顶部的分支名，搜索本地、远程、最近和收藏的分支。右键分支查看可执行操作。
+- 在「日志」中比较分支和提交、查看文件历史与差异，检查待拉取和待推送的内容。
+- 在「提交」中选择文件、修改块或行，核对暂存内容并预览提交和推送。
+- 在「任务」中管理工作树、定位关联会话、比较修改重叠、预演合并、保存和恢复快照。
+- 在「协作」中连接 GitHub 或 GitLab，查看请求、审查和流水线。平台写入仍需要相应账号权限和用户确认。
 
-## 命令行
+## 运行条件与权限
 
-基本诊断需要 Git。运行辅助脚本和生成面板还需要 Python 3.9+，建议 Git 2.37+。下面的命令从本仓库根目录运行，Windows 可将 `python3` 换成 `py -3` 或 `python`。
+- 支持本地插件、MCP Apps 会话侧栏的 Codex 桌面端，以及支持 `codex plugin` 的 Codex CLI。
+- Node.js 22.13+ 和 Git 2.37+。部分合并预演功能要求 Git 支持 `merge-tree --write-tree`。插件已经打包，使用时无须 npm install。
+- 安装器内置已构建的插件，解包前核对 SHA-256，安装过程不读取项目内容。默认目录为 `~/.codex/gittoolbox-releases/v1.1.0`，设置 CODEX_HOME 时使用该目录。请保留已注册的安装目录。
+- 插件可读写本地 Git 仓库。打开面板后默认自动抓取远程记录，可在设置中关闭。工作树关联会读取本地 Codex 会话的目录和标题等元数据。AI 审查等功能需要可用的 Codex 账号，确认发送前请检查内容。
+- 已启用的同名插件会保留。发现同名市场指向其他目录、已有文件不匹配或插件被禁用时，安装器不会自动覆盖、删除或重新启用。
+
+## 直接用命令安装
+
+如果只想安装插件，可在终端执行以下命令。它们使用本仓库的公开插件市场，不要求先安装 Skill。已有市场时先检查现有安装，避免重复注册。
 
 ```sh
-python3 skills/gittoolbox/scripts/gittoolbox.py --repo "/path/to/project"
-python3 skills/gittoolbox/scripts/gittoolbox.py --repo "/path/to/project" --compare main HEAD --html
-python3 skills/gittoolbox/scripts/gittoolbox.py --repo "/path/to/project" --json
+codex plugin marketplace add https://github.com/shiyu1991/gittoolbox-skill.git --ref v1.1.0
+codex plugin add gittoolbox@gittoolbox-local
+codex plugin list --marketplace gittoolbox-local
 ```
 
-打开 `--html` 输出的本地文件即可。比较时会分别列出两端独有的提交数，文件统计从共同祖先算到目标。重名分支请使用完整的 `refs/heads/...` 或 `refs/remotes/...` 引用。脚本只读本地仓库，不会推送、抓取或启动后台服务。
+也可以[下载 ZIP](https://github.com/shiyu1991/gittoolbox-skill/archive/refs/heads/main.zip)，解压后在解压目录运行下面两行。适用于离线安装或曾经安装过旧版只读报告技能的用户。
 
-在本仓库执行 `python3 -m unittest discover -s tests -v` 可验证离线行为。测试使用临时仓库，覆盖空仓库、游离 HEAD、工作树、分支分叉、冲突、混合暂存和报告内容转义。
+```sh
+node skills/gittoolbox/scripts/install.mjs --check
+node skills/gittoolbox/scripts/install.mjs --install
+```
+
+只读报告旧版用户如遇到技能目录已存在，请先保留原目录，核对后按需替换安装技能，或直接使用上方插件安装命令。无需改动任何业务仓库。
+
+## 检查与卸载
+
+在 Codex 的插件管理中检查 GitToolBox 是否启用。需要卸载时，先核对市场名称和来源，确认没有其他插件依赖该市场，再执行以下命令。
+
+```sh
+codex plugin remove gittoolbox@gittoolbox-local
+codex plugin marketplace remove gittoolbox-local
+```
+
+卸载插件与移除安装技能是独立操作。用户数据、快照和本地解包目录由本人决定是否保留。
+
+## 发布内容
+
+- [安装技能](skills/gittoolbox/SKILL.md)和[安装器](skills/gittoolbox/scripts/install.mjs)
+- [完整插件运行包](plugins/gittoolbox)和[本地市场清单](.agents/plugins/marketplace.json)
+- [第三方依赖声明](plugins/gittoolbox/THIRD-PARTY-NOTICES.txt)
+
+公开分发版的版本检查使用本仓库的版本标签。GitToolBox 是独立项目，与其他平台的同名产品没有隶属关系。
