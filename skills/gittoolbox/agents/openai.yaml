@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitToolBox"
+  short_description: "查看本地与远程分支、比较未同步提交、定位工作树并安全地切换分支"
+  default_prompt: "用 $gittoolbox 查看当前仓库、工作树和待同步提交，生成可搜索的分支面板。"
